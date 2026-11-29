@@ -1,0 +1,104 @@
+/* RODEO EVENT · two rental options · 2026-11-29
+   Add this stylesheet AFTER style.css (and responsive.css if present).
+   Dedicated scoped rules: do not affect original editorial sections. */
+.hero-product-note {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  margin-top: clamp(24px, 2.3vw, 40px);
+  padding: 11px 0 10px 14px;
+  border-left: 3px solid var(--red, #9e292b);
+  color: var(--red, #9e292b);
+  font: 800 clamp(12px, .75vw, 15px)/1.45 var(--body, sans-serif);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.bull-feature {
+  display: block;
+  scroll-margin-top: 100px;
+  background: #f5f1ec;
+  color: #1d1b1b;
+  padding: clamp(58px, 6vw, 112px) clamp(24px, 5vw, 110px);
+  border-bottom: 1px solid #e3dcd4;
+}
+.bull-feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(36px, 5vw, 100px);
+  align-items: center;
+  max-width: 1760px;
+  margin-inline: auto;
+}
+.bull-feature-media { width: 100%; min-width: 0; margin: 0; }
+.bull-feature-media img {
+  width: 100%; height: auto; display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: center;
+  box-shadow: 0 22px 48px rgba(48, 29, 22, .10);
+}
+.bull-feature-media figcaption {
+  font: 700 11px/1.5 var(--body, sans-serif);
+  letter-spacing: .12em;
+  color: #716761;
+  margin-top: 11px;
+}
+.bull-feature-copy { width: 100%; min-width: 0; max-width: 680px; }
+.bull-feature-eyebrow { margin-bottom: clamp(22px,2.4vw,36px); }
+.bull-feature-copy h2 {
+  margin: 0;
+  max-width: 13ch;
+  font: 900 clamp(34px, 3.8vw, 77px)/1.01 var(--display, sans-serif);
+  letter-spacing: -.06em;
+  overflow-wrap: normal;
+  text-transform: uppercase;
+}
+.bull-feature-rate { margin: 22px 0 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+.bull-feature-rate strong { font: 900 clamp(38px, 3.5vw, 70px)/1 var(--display, sans-serif); color: #9e292b; letter-spacing: -.055em; }
+.bull-feature-rate span { font-size: clamp(14px, 1vw, 17px); font-weight: 700; }
+.bull-feature-rate-details { color: #776b65; font-size: clamp(12px, .75vw, 15px); line-height: 1.5; }
+.bull-feature-description {
+  margin-top: clamp(18px, 2vw, 30px);
+  font-size: clamp(17px, 1.18vw, 22px);
+  line-height: 1.55; max-width: 39ch;
+}
+.bull-feature-details {
+  display: grid; gap: 9px;
+  border-top: 1px solid #d5ccc3;
+  margin-top: clamp(20px, 2vw, 32px);
+  padding-top: 19px;
+  color: #625a55;
+  font-size: clamp(13px, .92vw, 16px);
+  line-height: 1.6;
+}
+.attraction-delivery { display: grid; gap: 3px; margin: clamp(22px, 2.2vw, 36px) 0 22px; }
+.attraction-delivery strong {
+  font: 900 clamp(17px, 1.4vw, 25px)/1.28 var(--display, sans-serif);
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+}
+.attraction-delivery span { font-size: clamp(12px, .85vw, 15px); line-height: 1.6; opacity: .8; }
+.bull-feature .attraction-delivery strong { color: #9e292b; }
+.bull-feature-book { display: inline-flex; }
+.castle .attraction-delivery strong { color: #ffe091; }
+.castle .attraction-delivery span { color: rgba(255,255,255,.82); }
+.castle-extra { margin-top: 18px; color: rgba(255,255,255,.9); font-size: clamp(14px, .92vw, 17px); }
+/* Equal rhythm between both product sections */
+.castle-inner, .bull-feature-inner { min-width: 0; }
+@media (min-width: 1920px) {
+  .bull-feature-details, .bull-feature-rate-details, .castle-extra { font-size: 17px; }
+}
+@media (max-width: 850px) {
+  .hero-product-note { font-size: 12px; margin-top: 22px; }
+  .bull-feature { padding: 46px clamp(20px, 5vw, 34px) 64px; }
+  .bull-feature-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .bull-feature-media { grid-column: 1; grid-row: 1; }
+  .bull-feature-copy { grid-column: 1; grid-row: 2; max-width: none; }
+  .bull-feature-copy h2 { font-size: clamp(35px, 8vw, 57px); max-width: none; }
+  .bull-feature-rate { margin-top: 18px; }
+  .bull-feature-eyebrow { margin-bottom: 18px; }
+  .bull-feature-media figcaption { font-size: 10px; }
+  .bull-feature-description { margin-top: 18px; }
+  .attraction-delivery { margin-top: 24px; }
+  .attraction-delivery strong { font-size: clamp(18px, 5.2vw, 24px); }
+  .castle-extra { font-size: 14px; }
+}

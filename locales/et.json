@@ -14,7 +14,8 @@
     "safety": "Ohutus",
     "contacts": "Kontakt",
     "book": "SAADA PÄRING",
-    "castle": "Batuut"
+    "castle": "Batuut",
+    "bull": "Pull"
   },
   "castle": {
     "heroLink": "Tuletõrje batuut · 160 € / päev",
@@ -25,7 +26,10 @@
     "description": "Liumägi ja mänguala laste sünnipäevadeks, suvepäevadeks ning pereüritusteks",
     "size": "Mõõdud: 5 × 4 m, kõrgus 3,3 m · Sobib õue ja avaratesse siseruumidesse",
     "book": "BRONEERI BATUUT",
-    "safety": "Sertifitseeritud konstruktsioon · Kõrged kaitseääred · Pehme maandumine"
+    "safety": "Sertifitseeritud konstruktsioon · Kõrged kaitseääred · Pehme maandumine",
+    "setup": "Paigaldus ja demonteerimine hinnas",
+    "delivery": "TALLINNAS ON TRANSPORT TASUTA",
+    "deliveryNote": "Mujale Eestisse kokkuleppel"
   },
   "hero": {
     "imageAlt": "RODEO EVENTi mehaaniline pull must-punases täispuhutavas areenis murul",
@@ -98,7 +102,7 @@
     "title2": "RODEOKS?",
     "description": "Sinu üritus. Meie toome põnevuse. Anna teada kuupäev, asukoht ja kestus – täpsustame üksikasjad koos.",
     "formTitle": "RÄÄGI OMA ÜRITUSEST",
-    "formSubtitle": "Vali atraktsioon ja lisa ürituse andmed — võtame ühendust detailide täpsustamiseks ja broneerimiseks.",
+    "formSubtitle": "Vali atraktsioon ja lisa ürituse andmed. Valmistame ette e-kirja, mille saad meile saata.",
     "name": "NIMI *",
     "namePlaceholder": "Kuidas sind kutsuda?",
     "contact": "TELEFON VÕI E-POST *",
@@ -116,14 +120,8 @@
     "notesPlaceholder": "Mida peaksime veel teadma?",
     "estimateLabel": "ESIALGNE HIND",
     "estimateDelivery": "Tallinnas tasuta transport. Mujal kokkuleppel.",
-    "prepare": "SAADA PÄRING",
-    "sending": "SAATMINE...",
-    "sent": "SAADETUD",
-    "submissionNote": "Päring saadetakse meie e-postile. Lõplik broneering kinnitatakse pärast detailide kooskõlastamist.",
-    "successTitle": "PÄRING EDUKALT SAADETUD!",
-    "successMessage": "Aitäh! Oleme saanud sinu päringu ja võtame peagi ühendust detailide täpsustamiseks.",
-    "errorTitle": "PÄRINGU SAATMINE EBAÕNNESTUS",
-    "errorMessage": "Päringu automaatsel saatmisel tekkis viga. Saad avada e-kirja alloleva nupuga või kopeerida päringu teksti.",
+    "prepare": "KOOSTA E-KIRI",
+    "submissionNote": "Pärast päringu koostamist ava e-post ja saada kiri ära. Broneeringu kinnitame eraldi.",
     "draftTitle": "PÄRING ON KOOSTATUD",
     "copy": "KOPEERI PÄRING",
     "product": "ATRAKTSIOON",
@@ -167,5 +165,20 @@
     "oneDay": "1 päev",
     "castleTransport": "Batuudi transpordi ja paigalduse lepime eraldi kokku.",
     "mailSubject": "RODEO EVENT — rendipäring"
+  },
+  "bull": {
+    "heroLine": "MEHAANILINE PULL · 120 € / TUND",
+    "imageCaption": "01 / MEHAANILINE PULL",
+    "imageAlt": "RODEO EVENTi mehaaniline pull täispuhutavas areenis muruplatsil, külgvaade",
+    "title": "MEHAANILINE PULL",
+    "perHour": "/ tund",
+    "rateDetails": "Esimesed 2 tundi 120 € / tund · alates kolmandast 80 € / tund",
+    "description": "Peo tõmbenumber firmapidudeks, sünnipäevadeks ja festivalideks",
+    "safety": "Pehme täispuhutav kaitseala · Juhendaja kogu rendiaja vältel",
+    "space": "Paigaldusala 5 × 5 m · Lae kõrgus alates 3 m · 220 V pistikupesa",
+    "setup": "Paigaldus ja demonteerimine hinnas · Saabume 30–40 minutit varem",
+    "delivery": "TALLINNAS ON TRANSPORT TASUTA",
+    "deliveryNote": "Mujale Eestisse kokkuleppel",
+    "book": "BRONEERI PULL"
   }
 }

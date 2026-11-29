@@ -1,6 +1,4 @@
-/**
- * Pricing calculation + Resend booking submission with mailto/copy fallback.
- */
+/** Pricing + request draft. The form never claims that a request was sent. */
 const CASTLE_DAY_RATE = 160;
 
 export function calculatePrice(hours) {
@@ -21,35 +19,10 @@ export function setupBooking(i18n) {
   const hoursInput = document.querySelector('#hours');
   const eventInput = document.querySelector('#event-type');
   const productInput = document.querySelector('#booking-product');
-  const successBox = document.querySelector('#booking-success');
-  const errorBox = document.querySelector('#booking-error');
-  const submitButton = form?.querySelector('button[type="submit"]');
-  const submitButtonText = submitButton?.querySelector('[data-i18n="booking.prepare"]') || submitButton;
-  const submitButtonIcon = submitButton?.querySelector('span:last-child');
-
   const hoursField = hoursInput.closest('label');
   const translate = key => i18n.t(key);
   const isFestival = () => eventInput.value === 'festival';
   const formatPrice = amount => amount.toLocaleString(i18n.current === 'et' ? 'et-EE' : 'ru-RU') + ' €';
-
-  let successResetTimer = null;
-
-  function resetSubmitButton() {
-    if (successResetTimer) {
-      clearTimeout(successResetTimer);
-      successResetTimer = null;
-    }
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.classList.remove('is-loading', 'is-success');
-    }
-    if (submitButtonText) {
-      submitButtonText.textContent = translate('booking.prepare');
-    }
-    if (submitButtonIcon) {
-      submitButtonIcon.textContent = '↗︎';
-    }
-  }
 
   function getEstimate(product) {
     const castlePrice = formatPrice(CASTLE_DAY_RATE);
@@ -85,9 +58,7 @@ export function setupBooking(i18n) {
     labelEl.textContent = translate(label);
     priceEl.textContent = price;
     noteEl.textContent = note;
-    if (result) result.hidden = true;
-    if (successBox) successBox.hidden = true;
-    if (errorBox) errorBox.hidden = true;
+    result.hidden = true;
   }
 
   function buildRequest() {
@@ -120,17 +91,10 @@ export function setupBooking(i18n) {
     ].join('\n');
   }
 
-  hoursInput?.addEventListener('input', updateEstimate);
-  eventInput?.addEventListener('change', updateEstimate);
-  productInput?.addEventListener('change', updateEstimate);
-  form?.addEventListener('input', () => {
-    if (result) result.hidden = true;
-    if (successBox) successBox.hidden = true;
-    if (errorBox) errorBox.hidden = true;
-    if (submitButton?.classList.contains('is-success')) {
-      resetSubmitButton();
-    }
-  });
+  hoursInput.addEventListener('input', updateEstimate);
+  eventInput.addEventListener('change', updateEstimate);
+  productInput.addEventListener('change', updateEstimate);
+  form.addEventListener('input', () => { result.hidden = true; });
 
   document.querySelectorAll('[data-booking-product]').forEach(link => link.addEventListener('click', () => {
     productInput.value = link.dataset.bookingProduct;
@@ -149,7 +113,7 @@ export function setupBooking(i18n) {
     updateEstimate();
   }));
 
-  form?.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     if (!hoursInput.disabled && calculatePrice(hoursInput.value) === null) {
@@ -158,124 +122,18 @@ export function setupBooking(i18n) {
       hoursInput.setCustomValidity('');
       return;
     }
-
-    const requestText = buildRequest();
-    if (preview) preview.value = requestText;
+    preview.value = buildRequest();
     const subject = `${translate('request.mailSubject')}: ${productInput.selectedOptions[0].textContent}`;
-    if (emailLink) {
-      emailLink.href = `mailto:rodeorent1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(requestText)}`;
-    }
-
-    if (result) result.hidden = true;
-    if (successBox) successBox.hidden = true;
-    if (errorBox) errorBox.hidden = true;
-
-    // 1. Enter Loading State
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.classList.add('is-loading');
-      submitButton.classList.remove('is-success');
-    }
-    if (submitButtonText) {
-      submitButtonText.textContent = translate('booking.sending');
-    }
-    if (submitButtonIcon) {
-      submitButtonIcon.innerHTML = '<span class="button-spinner" aria-hidden="true"></span>';
-    }
-
-    const product = productInput.value;
-    const productLabel = productInput.selectedOptions[0].textContent;
-    const values = new FormData(form);
-    const fieldValue = name => String(values.get(name) || '').trim();
-    const {price, draftPrice = price} = getEstimate(product);
-    const bullDuration = `${fieldValue('hours')} ${translate('request.hourUnit')}`;
-    const castleDuration = translate('request.oneDay');
-    const durations = {
-      bull: bullDuration,
-      castle: castleDuration,
-      both: `${translate('booking.productBull')} — ${bullDuration}. ${translate('booking.productCastle')} — ${castleDuration}.`,
-    };
-
-    const payload = {
-      name: fieldValue('name'),
-      contact: fieldValue('contact'),
-      product,
-      productLabel,
-      date: fieldValue('date'),
-      location: fieldValue('location'),
-      eventType: eventInput.value,
-      eventTypeLabel: eventInput.options[eventInput.selectedIndex].textContent,
-      hours: fieldValue('hours'),
-      duration: durations[product],
-      estimate: draftPrice,
-      notes: fieldValue('notes'),
-      language: i18n.current,
-    };
-
-    try {
-      // Smooth loading experience: at least 500ms so tactile feedback is clear
-      const [response] = await Promise.all([
-        fetch('/api/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        }),
-        new Promise(resolve => setTimeout(resolve, 500)),
-      ]);
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || `HTTP ${response.status}`);
-      }
-
-      // 2. Enter Success / Sent State
-      if (submitButton) {
-        submitButton.classList.remove('is-loading');
-        submitButton.classList.add('is-success');
-      }
-      if (submitButtonText) {
-        submitButtonText.textContent = translate('booking.sent');
-      }
-      if (submitButtonIcon) {
-        submitButtonIcon.textContent = '✓';
-      }
-
-      if (successBox) successBox.hidden = false;
-      form.reset();
-      updateEstimate();
-
-      if (successBox) {
-        successBox.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'nearest',
-        });
-      }
-
-      // Return button back to normal after 5 seconds
-      successResetTimer = setTimeout(() => {
-        resetSubmitButton();
-      }, 5000);
-
-    } catch (err) {
-      console.warn('[RODEO Booking] API send failed, showing fallback draft & mailto:', err);
-      resetSubmitButton();
-
-      // Fallback: show error message, copyable draft and direct mailto button
-      if (errorBox) errorBox.hidden = false;
-      if (result) result.hidden = false;
-      if (message) message.textContent = '';
-      const target = errorBox || result;
-      if (target) {
-        target.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'nearest',
-        });
-      }
-    }
+    emailLink.href = `mailto:rodeorent1@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(preview.value)}`;
+    result.hidden = false;
+    message.textContent = '';
+    result.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
   });
 
-  document.querySelector('#copy-request')?.addEventListener('click', async () => {
+  document.querySelector('#copy-request').addEventListener('click', async () => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(preview.value);
@@ -292,17 +150,7 @@ export function setupBooking(i18n) {
     }
   });
 
-  // Switching the language updates the visible estimate and button states
-  i18n.onChange(() => {
-    updateEstimate();
-    if (submitButton?.classList.contains('is-success')) {
-      if (submitButtonText) submitButtonText.textContent = translate('booking.sent');
-    } else if (submitButton?.classList.contains('is-loading')) {
-      if (submitButtonText) submitButtonText.textContent = translate('booking.sending');
-    } else {
-      if (submitButtonText) submitButtonText.textContent = translate('booking.prepare');
-    }
-  });
-
-  return {updateEstimate, resetSubmitButton};
+  // Switching the language updates the visible estimate without altering fields.
+  i18n.onChange(updateEstimate);
+  return {updateEstimate};
 }
